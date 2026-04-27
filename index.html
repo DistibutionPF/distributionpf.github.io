@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribution P.F. - Livraison express écologique à Québec</title>
+    <!-- Font Awesome 6 (icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* En-tête */
+        header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .slogan {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #2e7d32;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #4caf50;
+            margin: 15px auto 0;
+        }
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            margin: 10px 0;
+            color: #2e7d32;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2e7d32;
+            margin: 15px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #388e3c;
+            transform: scale(1.05);
+        }
+        /* À propos */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .about-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .eco-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .contact-info p {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-info i {
+            color: #4caf50;
+            width: 25px;
+            text-align: center;
+        }
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .map-container {
+            margin-top: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        /* Pied de page */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #a5d6a7;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 2rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bicycle"></i>
+            </div>
+            <h1 class="brand-name">Distribution P.F.</h1>
+            <p class="slogan">Livraison express écologique à vélo dans le Vieux-Québec</p>
+            <a href="#contact" class="btn" style="margin-top:20px;">Commander une livraison</a>
+        </div>
+    </header>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Livraison Express</h3>
+                    <p>Livraison rapide de vos colis urgents dans la Haute-Ville et les quartiers centraux.</p>
+                    <p class="price">À partir de 12$</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Écologique</h3>
+                    <p>Livraison 100% à vélo-cargo, zéro émission. Nous contribuons à un air plus pur.</p>
+                    <span class="eco-badge">🌱 Carboneutre</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Rapide & Fiable</h3>
+                    <p>Service de coursier local, ponctuel et sécurisé. Suivi en temps réel.</p>
+                    <p><i class="fas fa-star" style="color:#ffc107;"></i><i class="fas fa-star" style="color:#ffc107;"></i><i class="fas fa-star" style="color:#ffc107;"></i><i class="fas fa-star" style="color:#ffc107;"></i><i class="fas fa-star" style="color:#ffc107;"></i></p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Zones Desservies</h3>
+                    <p>Vieux-Québec, Saint-Jean-Baptiste, Saint-Roch, Montcalm, Saint-Sauveur, Limoilou.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="about" style="background: #e8f5e9;">
+        <div class="container">
+            <h2 class="section-title">À Propos de Nous</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>Distribution P.F.</strong> est un service de livraison à vélo-cargo basé à Québec. Nous offrons une solution de livraison du dernier kilomètre écologique, rapide et abordable pour les particuliers et les entreprises.</p>
+                    <p>Notre mission : réduire la congestion et la pollution en ville tout en offrant un service de qualité supérieure. Nos coursiers sont des passionnés de cyclisme urbain, formés pour manipuler vos colis avec soin.</p>
+                    <p>Nous sommes fiers de participer au projet pilote de la Ville de Québec pour une logistique urbaine durable.</p>
+                    <div class="eco-badge" style="margin-top:10px;">
+                        <i class="fas fa-bicycle"></i> Livraison à vélo-cargo - Zéro émission
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- Image symbolique d'un vélo-cargo (libre de droits) -->
+                    <img src="https://images.unsplash.com/photo-1571068316340-1bd8e8c6b7c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vélo-cargo de livraison" style="max-width:100%; border-radius:12px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 style="color:#2e7d32; margin-bottom:20px;">Coordonnées</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> rue Saint-Jean, Québec, QC, G1R</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+15818893233" style="color:#333;">+1 581-889-3233</a></p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/15818893233" style="color:#333;">WhatsApp</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:distributionpf@proton.me" style="color:#333;">distributionpf@proton.me</a></p>
+                    <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/alfaflake44" target="_blank" style="color:#333;">@alfaflake44</a></p>
+                    <p><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/profile.php?id=61587763091892" target="_blank" style="color:#333;">Page Facebook</a></p>
+                    <div style="margin-top:20px;">
+                        <strong>Heures d'ouverture :</strong><br>
+                        🕒 24h/24, 7j/7
+                    </div>
+                </div>
+                <div class="contact-form" id="contact-form">
+                    <h3 style="color:#2e7d32; margin-bottom:20px;">Envoyez-nous un message</h3>
+                    <!-- ✅ TON ENDPOINT EST ICI -->
+                    <form action="https://formspree.io/f/xojyoevy" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Votre courriel" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Décrivez votre besoin de livraison..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer</button>
+                    </form>
+                    <p style="font-size:0.8rem; margin-top:10px; color:#666;">* Vous pouvez aussi nous contacter directement par message privé sur Facebook.</p>
+                </div>
+            </div>
+            <!-- Carte Google Maps -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.2!2d-71.215!3d46.813!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb1b0b1b1b1b1b1%3A0x1b1b1b1b1b1b1b1b!2sRue%20Saint-Jean%2C%20Qu%C3%A9bec%2C%20QC!5e0!3m2!1sfr!2sca!4v1680000000000" 
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61587763091892" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/alfaflake44" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/15818893233" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:distributionpf@proton.me"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p style="margin-top:15px;">&copy; 2025 Distribution P.F. - Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
